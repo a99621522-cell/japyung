@@ -2,11 +2,7 @@
 # 답 전문이 로그에 남으므로 에이전트가 gh run view --log 로 읽을 수 있다. Gemini 요금 2회.
 name: 배포 확인
 on:
-  push:
-    branches: [main]
-    paths: ['server/**', 'render.yaml']
-  schedule:
-    - cron: '0 0 * * 1'   # 매주 월 09:00 KST — 주간 smoke (2026-10-07, PROMPTS 8). 실패하면 Issue 를 연다
+  # 2027-01-02: 예약 실행 끔 — Render 서버 삭제. 새 서버(같은 앱 주소의 /api)는 가족·지인용이라 예약으로 부르지 않는다
   workflow_dispatch:
 permissions:
   contents: write

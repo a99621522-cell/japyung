@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="간명 — 자평진전과 궁통보감, 두 고전으로만 사주를 봅니다. 맞히는 것이 아니라 왜 그런지 답할 수 있게 보는 방법입니다.">
 <meta name="theme-color" content="#F6F2EA">
-<link rel="manifest" href="/manifest.json">
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -933,7 +933,7 @@ function 간명(){
 /* ── 물음 ─────────────────────────────────────
    명식은 기기 안에서 다 냈다. 서버로 나가는 것은
    **여덟 글자와 물으신 문장뿐**이고, 생년월일시는 보내지 않는다. */
-const 중계 = 'https://ganmyeong-relay.onrender.com';
+const 중계 = '/api';   // 2027-01-02: 서버가 화면과 같은 주소 안에 있다(worker/index.mjs)
 const 물음목록 = ['일과 자리','재물','관계','집과 문서','배움','독립','올해와 앞으로','나라는 사람','몸을 쓰는 방식'];
 // 관법 토글 (2026-09-05) — 같은 질문을 두 유파로 나란히 읽는다. 기본은 자평진전(78건 검증된 문법),
 //   궁통보감은 「이 달의 밭에 무엇이 있고 없나」가 척추. 두 유파를 한 답에 섞지 않는 병렬 원칙.
@@ -1135,7 +1135,7 @@ async function 물어보기(주제, 단추, 물음직접){
   } catch(e) {
     칸.innerHTML = 머리 + (e.name === 'AbortError'
       ? `<p class="기다림">2분 반을 기다렸는데 답이 오지 않았습니다. 서버가 몹시 붐비는 것 같으니, 잠시 뒤 「묻는다」를 다시 눌러 주세요.</p>`
-      : `<p class="기다림">연결이 되지 않았습니다. 인터넷을 확인하시고 다시 눌러 주세요.</p>`);
+      : `<p class="기다림">답을 받지 못했습니다. 화면을 새로고침하신 뒤 다시 눌러 주세요.</p>`);
   } finally { 정리(); }
 }
 

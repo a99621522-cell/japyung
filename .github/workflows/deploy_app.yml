@@ -8,7 +8,7 @@ name: 화면 배포 (Cloudflare Workers)
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'wrangler.jsonc', '.github/workflows/deploy_app.yml']
+    paths: ['app/**', 'server/**', 'worker/**', 'wrangler.jsonc', '.github/workflows/deploy_app.yml']
   workflow_dispatch:
 jobs:
   deploy:
