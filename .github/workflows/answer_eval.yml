@@ -10,7 +10,7 @@ on:
       mode: { description: 'live(배포 서버) | local(이 브랜치 코드, GEMINI_API_KEY 필요)', default: 'live' }
       n: { description: '평가 세트 앞 몇 건 (Gemini 호출 수)', default: '10' }
       update: { description: '기준값을 이번 결과로 새로 쓸까 (true/false)', default: 'false' }
-  # 2027-01-02: 예약 실행 끔 — Render 서버 삭제, 새 서버는 초대받은 기기만 들어와 밖에서 못 부른다
+  # 2027-01-02: 예약 실행 끔 — Render 서버 삭제. 새 서버(같은 앱 주소의 /api)는 가족·지인용이라 예약으로 부르지 않는다
   pull_request:
     types: [labeled]
 permissions:

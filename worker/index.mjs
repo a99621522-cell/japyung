@@ -1,11 +1,12 @@
 /**
  * worker/index.mjs — 간명 서버를 Cloudflare 안에서 돌리는 껍데기 (2027-01-02, Render 삭제 뒤)
  *
- *   모든 요청이 여기로 먼저 온다(wrangler.jsonc run_worker_first). 초대받은 기기면 화면(app/)과 /api/* 를 내주고, 아니면 잠긴 화면만 보인다.
+ *   모든 요청이 여기로 먼저 온다(wrangler.jsonc run_worker_first). 화면(app/)과 /api/* 를 내준다. 검색에 안 걸리게 noindex 를 붙인다.
  *
- * 초대 링크 (2027-01-02, 사용자 「내가 카톡으로 주소 보낸 사람만 할 수 있게해」)
+ * 기본은 열려 있다 — 주소를 아는 사람이면 바로 쓴다(2027-01-02, 사용자 「그냥 자치법규 정비처럼 할 수 없어?」).
+ * 나중에 잠그고 싶으면: Cloudflare Secret INVITE_KEY(열 글자 이상)를 넣는 것만으로 초대 링크 방식이 켜진다.
  *   https://…workers.dev/?invite=<INVITE_KEY> 로 한 번 들어오면 그 기기에 쿠키를 심고 주소에서 열쇠를 지운다.
- *   INVITE_KEY 는 Cloudflare Secret(열 글자 이상). 없거나 짧으면 아무도 못 들어온다. 바꾸면 전에 들어온 기기도 모두 풀린다.
+ *   넣었는데 열 글자보다 짧으면 아무도 못 들어온다. 바꾸면 전에 들어온 기기도 모두 풀린다.
  *   저장소가 공개라 열쇠를 코드에 적지 말 것.
  *   판정·검사·Gemini 호출은 server/server.js 를 고치지 않고 그대로 쓴다.
  *
@@ -46,7 +47,8 @@ export default {
     const 받은열쇠 = url.searchParams.get('invite');
     if (맞는표 && 받은열쇠 && await 표(받은열쇠.trim()) === 맞는표)
       return new Response(null, { status: 302, headers: { Location: '/', 'Set-Cookie': 쿠키(맞는표), 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
-    const 초대됨 = 맞는표 && (request.headers.get('cookie') || '').split(';').some(c => c.trim() === `${쿠키이름}=${맞는표}`);
+    const 잠금 = 열쇠 !== '';
+    const 초대됨 = !잠금 || 맞는표 && (request.headers.get('cookie') || '').split(';').some(c => c.trim() === `${쿠키이름}=${맞는표}`);
     const api = url.pathname.startsWith('/api/');
     if (!초대됨 && !열린것.has(url.pathname)) {
       if (api) return Response.json({ 성공: false, 오류: '초대 링크로 다시 들어와 주세요', 사유: '초대 링크로 다시 들어와 주세요', 본문: null }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
@@ -54,9 +56,10 @@ export default {
     }
     if (!api) {
       const 답 = await env.ASSETS.fetch(request);
-      if (!초대됨 || url.pathname !== '/') return 답;
-      const 새 = new Response(답.body, 답);   // 들어올 때마다 기한을 늘린다
-      새.headers.append('Set-Cookie', 쿠키(맞는표));
+      if (url.pathname !== '/') return 답;
+      const 새 = new Response(답.body, 답);
+      새.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      if (맞는표 && 초대됨) 새.headers.append('Set-Cookie', 쿠키(맞는표));   // 들어올 때마다 기한을 늘린다
       return 새;
     }
     url.pathname = url.pathname.slice('/api'.length);
