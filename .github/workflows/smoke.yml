@@ -2,7 +2,7 @@
 # 답 전문이 로그에 남으므로 에이전트가 gh run view --log 로 읽을 수 있다. Gemini 요금 2회.
 name: 배포 확인
 on:
-  # 2027-01-02: 예약 실행 끔 — Render 서버 삭제, 새 서버는 가족 전용(Cloudflare Access)이라 밖에서 못 부른다
+  # 2027-01-02: 예약 실행 끔 — Render 서버 삭제, 새 서버는 초대받은 기기만 들어와 밖에서 못 부른다
   workflow_dispatch:
 permissions:
   contents: write

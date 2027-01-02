@@ -1,13 +1,13 @@
 // Cloudflare Workers 설정 — 화면(app/)은 정적 자산, 해설 서버(/api/*)는 worker/index.mjs.
 // 배포: GitHub Actions `deploy_app.yml` (main 에 app/·server/·worker/ 가 바뀌면 자동) 또는 `npx wrangler deploy`.
 // name 은 지금 쓰는 주소 https://misty-truth-03b6.a99621522.workers.dev 의 Worker 이름.
-// GEMINI_API_KEY 는 여기 적지 않는다 — 대시보드 Settings → Variables and Secrets 에 Secret 으로 넣는다(배포해도 지워지지 않는다).
+// GEMINI_API_KEY·INVITE_KEY(초대 링크 열쇠) 는 여기 적지 않는다 — 대시보드 Settings → Variables and Secrets 에 Secret 으로 넣는다(배포해도 지워지지 않는다).
 {
   "name": "misty-truth-03b6",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
-  "assets": { "directory": "./app", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "./app", "binding": "ASSETS", "run_worker_first": true },
   "durable_objects": { "bindings": [{ "name": "RELAY", "class_name": "Relay" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Relay"] }],
   "vars": {

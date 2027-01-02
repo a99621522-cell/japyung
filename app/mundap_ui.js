@@ -120,7 +120,7 @@
         말풍선(로그, '앱', '지금은 답을 만들지 못했습니다.' + (d && d.사유 ? ' (' + d.사유 + ')' : '') + ' 잠시 뒤 다시 물어 주세요.', '기다림');
       }
     } catch(e) {
-      clearTimeout(타이머); 기다림.textContent = (e.name === 'AbortError') ? '1분을 넘겨 멈췄습니다. 다시 물어 주세요.' : '답을 받지 못했습니다. 화면을 새로고침해 로그인이 풀렸는지 보시고 다시 물어 주세요.';
+      clearTimeout(타이머); 기다림.textContent = (e.name === 'AbortError') ? '1분을 넘겨 멈췄습니다. 다시 물어 주세요.' : '답을 받지 못했습니다. 받으신 초대 링크로 다시 들어오신 뒤 다시 물어 주세요.';
     } finally {
       clearTimeout(시간초과); 보내는중 = false; 단추.disabled = false; 입력.focus();
     }
