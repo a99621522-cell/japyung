@@ -2,8 +2,7 @@
 # 작업 공간 프록시가 workers.dev를 막아 에이전트가 직접 못 여는 것을 대신한다.
 name: 화면 확인
 on:
-  schedule:
-    - cron: '30 0 * * 1'   # 매주 월 09:30 KST — 주간 화면 캡처 (2026-10-07, PROMPTS 8). 입력은 기본값
+  # 2027-01-02: 예약 실행 끔 — Render 서버 삭제, 새 서버는 가족 전용(Cloudflare Access)이라 밖에서 못 부른다
   workflow_dispatch:
     inputs:
       url:
